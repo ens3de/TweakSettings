@@ -93,7 +93,7 @@
     [developerGroupSpecifier setProperty:@"CreatureCoding © 2023" forKey:PSFooterTextGroupKey];
     [developerGroupSpecifier setProperty:@1 forKey:PSFooterAlignmentGroupKey];
 
-    PSSpecifier *changelogSpecifier = [PSSpecifier preferenceSpecifierNamed:@"Changelog" target:self set:nil get:nil detail:TSChangelogController.class cell:PSLinkCell edit:nil];
+    PSSpecifier *changelogSpecifier = [PSSpecifier preferenceSpecifierNamed:NSLocalizedString(CHANGELOG_NAME_KEY, nil) target:self set:nil get:nil detail:TSChangelogController.class cell:PSLinkCell edit:nil];
 
     PSSpecifier *sourceSpecifier = [PSSpecifier preferenceSpecifierNamed:NSLocalizedString(SOURCE_CODE_NAME_KEY, nil) target:self set:nil get:nil detail:nil cell:PSLinkCell edit:nil];
     [sourceSpecifier setProperty:[NSURL URLWithString:@"https://github.com/CreatureSurvive/TweakSettings"] forKey:@"openURL"];

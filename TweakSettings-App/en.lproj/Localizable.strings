@@ -39,6 +39,7 @@
 "USE_LARGE_TITLES_ON_ROOT_LIST_NAME_KEY" = "Use Large Titles";
 "USE_LARGE_TITLES_ON_ROOT_LIST_GROUP_KEY" = "When enabled, the root page will use a large navigation title";
 "APP_SETTINGS_TITLE_NAME_KEY" = "App Settings";
+"CHANGELOG_NAME_KEY" = "Changelog";
 "SOURCE_CODE_NAME_KEY" = "Source Code";
 "APP_VERSION_NAME_KEY" = "App Version";
 

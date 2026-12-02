@@ -30,7 +30,7 @@
 
     if (self = [super init]) {
 
-        PSSpecifier *specifier = [PSSpecifier groupSpecifierWithName:@"Tweaks"];
+        PSSpecifier *specifier = [PSSpecifier groupSpecifierWithName:NSLocalizedString(ROOT_NAVIGATION_TITLE_KEY, nil)];
         specifier.identifier = @"tweaks";
         self.specifier = specifier;
     }

@@ -55,11 +55,21 @@ NSArray *SPECIFIERS_FROM_ENTRY(NSDictionary *entry, NSString *sourceBundlePath, 
     if (!specs.count) return nil;
 
     if (isBundle) {
-        if ([entry[PSBundleIsControllerKey] boolValue]) {
-            for (PSSpecifier *specifier in specs) {
+        NSBundle *sourceBundle = [NSBundle bundleWithPath:sourceBundlePath];
+        NSString *rawLabel = entry[@"label"];
+        NSString *stringsTable = entry[@"strings"] ?: title;
+
+        for (PSSpecifier *specifier in specs) {
+            if ([entry[PSBundleIsControllerKey] boolValue]) {
                 [specifier setProperty:bundlePath forKey:PSLazilyLoadedBundleKey];
-                [specifier setProperty:[NSBundle bundleWithPath:sourceBundlePath] forKey:@"pl_bundle"];
+                [specifier setProperty:sourceBundle forKey:@"pl_bundle"];
                 if (!specifier.name) specifier.name = title;
+            }
+            if (rawLabel.length && [specifier.name isEqualToString:rawLabel]) {
+                NSString *localizedLabel = [sourceBundle localizedStringForKey:rawLabel value:nil table:stringsTable];
+                if (localizedLabel.length && ![localizedLabel isEqualToString:rawLabel]) {
+                    specifier.name = localizedLabel;
+                }
             }
         }
     } else {
@@ -124,11 +134,14 @@ NSArray *SPECIFIERS_FROM_ENTRY(NSDictionary *entry, NSString *sourceBundlePath, 
                     [specifier setProperty:[UIImage imageNamed:@"tweak"] forKey:PSIconImageKey];
                 }
 
+                NSString *appName = [NSBundle.mainBundle.localizedInfoDictionary objectForKey:@"CFBundleDisplayName"]
+                        ?: [NSBundle.mainBundle objectForInfoDictionaryKey:@"CFBundleDisplayName"]
+                        ?: @"Tweak Settings";
                 CSSearchableItemAttributeSet *attributeSet = [[CSSearchableItemAttributeSet alloc] init];
                 attributeSet.title = specifier.name;
-                attributeSet.contentDescription = [NSString stringWithFormat:@"Tweak Settings \u2192 %@", specifier.name];
+                attributeSet.contentDescription = [NSString stringWithFormat:@"%@ \u2192 %@", appName, specifier.name];
                 attributeSet.thumbnailData = UIImagePNGRepresentation([specifier propertyForKey:PSIconImageKey]);
-                attributeSet.keywords = @[@"tweaks", @"packages", @"jailbreak", specifier.name];
+                attributeSet.keywords = @[@"tweaks", @"packages", @"jailbreak", @"插件", @"越狱", specifier.name];
 
                 NSString *uniqueIdentifier = [NSString stringWithFormat:@"%@", specifier.identifier];
                 CSSearchableItem *searchItem = [[CSSearchableItem alloc] initWithUniqueIdentifier:uniqueIdentifier domainIdentifier:@"com.creaturecoding.tweaksettings" attributeSet:attributeSet];

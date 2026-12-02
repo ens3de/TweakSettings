@@ -1,7 +1,7 @@
 ifeq ($(THEOS_PACKAGE_SCHEME),rootless)
-export TARGET = iphone:clang:14.4:15.0
+export TARGET = iphone:clang:latest:15.0
 export ARCHS = arm64
-TweakSettings_XCODEFLAGS = GCC_PREPROCESSOR_DEFINITIONS='THEOS_PACKAGE_INSTALL_PREFIX=\"$(THEOS_PACKAGE_INSTALL_PREFIX)\"'
+TweakSettings_XCODEFLAGS = IPHONEOS_DEPLOYMENT_TARGET=15.0 GCC_PREPROCESSOR_DEFINITIONS='THEOS_PACKAGE_INSTALL_PREFIX=\"$(THEOS_PACKAGE_INSTALL_PREFIX)\"'
 else
 export TARGET = iphone:clang:14.4:10.0
 export ARCHS = armv7 arm64
@@ -37,7 +37,7 @@ after-stage::
 	$(ECHO_BEGIN)$(PRINT_FORMAT_MAGENTA) "Built for $(or $(THEOS_PACKAGE_SCHEME),rootful)"$(ECHO_END)
 
 before-package::
-	$(ECHO_NOTHING)# Update the Icon: field in the control file to support rootless$(ECHO_END)
+	# Update the Icon: field in the control file to support rootless
 	@sed -i '' 's|Icon: file:///Applications|Icon: file://$(THEOS_PACKAGE_INSTALL_PREFIX)/Applications|' $(THEOS_STAGING_DIR)/DEBIAN/control
 
 after-install::
